@@ -3472,6 +3472,98 @@
         }
       }
     },
+    "/api/oidc/link": {
+      "get": {
+        "tags": [
+          "oidc"
+        ],
+        "summary": "Get SSO linking status for the current account",
+        "operationId": "link_status_api_oidc_link_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/oidc/link/start": {
+      "post": {
+        "tags": [
+          "oidc"
+        ],
+        "summary": "Authenticate with the SSO provider to link a password account",
+        "operationId": "start_link_api_oidc_link_start_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/oidc/link/confirm": {
+      "post": {
+        "tags": [
+          "oidc"
+        ],
+        "summary": "Confirm the provider identity with the current account password",
+        "operationId": "confirm_link_api_oidc_link_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_LinkConfirmation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/oidc/callback": {
       "get": {
         "tags": [
@@ -6456,6 +6548,26 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "_LinkConfirmation": {
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "format": "password",
+            "title": "Current Password",
+            "writeOnly": true
+          },
+          "confirmation": {
+            "type": "string",
+            "title": "Confirmation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_password",
+          "confirmation"
+        ],
+        "title": "_LinkConfirmation"
       },
       "_OidcExchangeRequest": {
         "properties": {
