@@ -318,13 +318,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +370,13 @@
           }
         }
       },
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2345,8 +2345,29 @@
           "default-formats"
         ],
         "summary": "Get all default format mappings",
-        "description": "Return all user-configured default format mappings.",
+        "description": "Return personal defaults for accounts and instance defaults for guest sessions.",
         "operationId": "get_default_formats_api_default_formats_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "current",
+                "guest"
+              ],
+              "type": "string",
+              "default": "current",
+              "title": "Scope"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "List of default format mappings",
@@ -2357,13 +2378,18 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ]
+        }
       },
       "put": {
         "tags": [
@@ -2372,15 +2398,36 @@
         "summary": "Set a default format mapping",
         "description": "Create or update a default output format for a given input format.",
         "operationId": "upsert_default_format_api_default_formats_put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "current",
+                "guest"
+              ],
+              "type": "string",
+              "default": "current",
+              "title": "Scope"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DefaultFormatMapping"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -2403,12 +2450,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ]
+        }
       }
     },
     "/api/default-formats/{input_format}": {
@@ -2432,6 +2474,20 @@
             "schema": {
               "type": "string",
               "title": "Input Format"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "current",
+                "guest"
+              ],
+              "type": "string",
+              "default": "current",
+              "title": "Scope"
             }
           }
         ],
