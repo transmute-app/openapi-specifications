@@ -318,13 +318,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +370,13 @@
           }
         }
       },
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1270,8 +1270,8 @@
         "tags": [
           "jobs"
         ],
-        "summary": "Cancel a queued conversion job",
-        "description": "Cancel a job that has not yet started running.\n\nOnly ``queued -> cancelled`` is supported in this version. Cancelling a\nrunning job is intentionally deferred; callers must wait for it to\ncomplete or fail.",
+        "summary": "Cancel a queued or running conversion job",
+        "description": "Cancel an owned job before it starts publishing its output.",
         "operationId": "cancel_job_api_jobs__job_id__cancel_post",
         "security": [
           {
@@ -1927,8 +1927,8 @@
         "tags": [
           "compression-jobs"
         ],
-        "summary": "Cancel a queued compression job",
-        "description": "Cancel a job that has not yet started running.\n\nOnly ``queued -> cancelled`` is supported in this version. Cancelling a\nrunning job is intentionally deferred; callers must wait for it to\ncomplete or fail.",
+        "summary": "Cancel a queued or running compression job",
+        "description": "Cancel an owned job before it starts publishing its output.",
         "operationId": "cancel_job_api_compression_jobs__job_id__cancel_post",
         "security": [
           {
