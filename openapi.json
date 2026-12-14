@@ -4720,6 +4720,18 @@
             "title": "Output Format",
             "description": "Target output format"
           },
+          "fallback_format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Format",
+            "description": "Alternative format available after a failed conversion"
+          },
           "quality": {
             "anyOf": [
               {
