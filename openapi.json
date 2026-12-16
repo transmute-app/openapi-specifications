@@ -318,13 +318,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +370,13 @@
           }
         }
       },
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -2403,7 +2403,7 @@
           "settings"
         ],
         "summary": "Delete a custom theme (admin only)",
-        "description": "Admin-only endpoint. Any user currently selecting this theme is reset to `rubedo`.",
+        "description": "Admin-only endpoint. Restore each affected theme preference to its default.",
         "operationId": "delete_custom_theme_api_settings_themes__key__delete",
         "security": [
           {
@@ -3853,8 +3853,23 @@
           "theme": {
             "type": "string",
             "title": "Theme",
-            "description": "Active UI theme key (built-in or custom)",
+            "description": "Manual UI theme key (built-in or custom)",
             "example": "rubedo"
+          },
+          "follow_system_theme": {
+            "type": "boolean",
+            "title": "Follow System Theme",
+            "description": "Follow the device color scheme"
+          },
+          "light_theme": {
+            "type": "string",
+            "title": "Light Theme",
+            "description": "Theme key for system light mode"
+          },
+          "dark_theme": {
+            "type": "string",
+            "title": "Dark Theme",
+            "description": "Theme key for system dark mode"
           },
           "auto_download": {
             "type": "boolean",
@@ -3890,6 +3905,9 @@
         "type": "object",
         "required": [
           "theme",
+          "follow_system_theme",
+          "light_theme",
+          "dark_theme",
           "auto_download",
           "keep_originals",
           "cleanup_enabled",
@@ -3910,8 +3928,44 @@
               }
             ],
             "title": "Theme",
-            "description": "Theme key to apply (built-in or custom)",
+            "description": "Manual UI theme key (built-in or custom)",
             "example": "rubedo"
+          },
+          "follow_system_theme": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow System Theme",
+            "description": "Follow the device color scheme"
+          },
+          "light_theme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Light Theme",
+            "description": "Theme key for system light mode"
+          },
+          "dark_theme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dark Theme",
+            "description": "Theme key for system dark mode"
           },
           "auto_download": {
             "anyOf": [
