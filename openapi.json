@@ -318,13 +318,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +370,13 @@
           }
         }
       },
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__get",
+        "operationId": "get_file_api_files__file_id__head",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -4176,6 +4176,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           }
