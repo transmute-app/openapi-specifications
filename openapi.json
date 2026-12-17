@@ -318,13 +318,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +370,13 @@
           }
         }
       },
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1384,6 +1384,62 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/history/{mode}/output-ids": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Output Ids",
+        "description": "Select completed outputs across all pages of the current user's Jobs tab.",
+        "operationId": "get_output_ids_api_history__mode__output_ids_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "convert",
+                "compress"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Get Output Ids Api History  Mode  Output Ids Get"
                 }
               }
             }
@@ -5927,6 +5983,11 @@
           "pagination": {
             "$ref": "#/components/schemas/PaginationInfo"
           },
+          "completed_count": {
+            "type": "integer",
+            "title": "Completed Count",
+            "description": "Number of selectable outputs across all pages"
+          },
           "has_active_jobs": {
             "type": "boolean",
             "title": "Has Active Jobs",
@@ -5937,6 +5998,7 @@
         "required": [
           "entries",
           "pagination",
+          "completed_count",
           "has_active_jobs"
         ],
         "title": "HistoryPage"
