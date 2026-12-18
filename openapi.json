@@ -180,6 +180,19 @@
               "title": "Order"
             },
             "description": "Sort direction. Defaults to `desc` (newest first) when sorting."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "Search original filenames",
+              "default": "",
+              "title": "Search"
+            },
+            "description": "Search original filenames"
           }
         ],
         "responses": {
@@ -261,6 +274,59 @@
         }
       }
     },
+    "/api/files/ids": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "List matching uploaded file IDs across all pages",
+        "operationId": "list_file_ids_api_files_ids_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "default": "",
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response List File Ids Api Files Ids Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/files/url": {
       "post": {
         "tags": [
@@ -318,13 +384,13 @@
       }
     },
     "/api/files/{file_id}": {
-      "head": {
+      "get": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -370,13 +436,13 @@
           }
         }
       },
-      "get": {
+      "head": {
         "tags": [
           "files"
         ],
         "summary": "Download a file (either converted or original) based on file ID",
         "description": "Download a file",
-        "operationId": "get_file_api_files__file_id__head",
+        "operationId": "get_file_api_files__file_id__get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -1458,7 +1524,7 @@
           "jobs"
         ],
         "summary": "Get Active Ids",
-        "description": "Select queued and running jobs across all pages of the current user's Jobs tab.",
+        "description": "Select matching queued and running jobs across all pages.",
         "operationId": "get_active_ids_api_history__mode__active_ids_get",
         "security": [
           {
@@ -1477,6 +1543,58 @@
               ],
               "type": "string",
               "title": "Mode"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "completed",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "batch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Batch Id"
             }
           }
         ],
@@ -1514,7 +1632,7 @@
           "jobs"
         ],
         "summary": "Get Output Ids",
-        "description": "Select completed outputs across all pages of the current user's Jobs tab.",
+        "description": "Select matching completed outputs across all pages.",
         "operationId": "get_output_ids_api_history__mode__output_ids_get",
         "security": [
           {
@@ -1533,6 +1651,58 @@
               ],
               "type": "string",
               "title": "Mode"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "completed",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "batch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Batch Id"
             }
           }
         ],
@@ -1570,7 +1740,7 @@
           "jobs"
         ],
         "summary": "Get History",
-        "description": "Page the current user's Jobs tab. Each completed output replaces its queue entry.",
+        "description": "Filter files before paging. With grouped=true each matching batch takes one slot.",
         "operationId": "get_history_api_history__mode__get",
         "security": [
           {
@@ -1642,6 +1812,68 @@
               "type": "string",
               "default": "desc",
               "title": "Order"
+            }
+          },
+          {
+            "name": "grouped",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Grouped"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "completed",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "batch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Batch Id"
             }
           }
         ],
@@ -4512,6 +4744,19 @@
       },
       "CompressionJobCreateRequest": {
         "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                "description": "Shared submission identifier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
           "id": {
             "type": "string",
             "title": "Id",
@@ -4557,6 +4802,19 @@
       },
       "CompressionJobResponse": {
         "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                "description": "Shared submission identifier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
           "id": {
             "type": "string",
             "title": "Id",
@@ -4935,6 +5193,19 @@
       },
       "ConversionJobCreateRequest": {
         "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                "description": "Shared submission identifier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
           "id": {
             "type": "string",
             "title": "Id",
@@ -4987,6 +5258,19 @@
       },
       "ConversionJobResponse": {
         "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                "description": "Shared submission identifier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
           "id": {
             "type": "string",
             "title": "Id",
@@ -5974,8 +6258,92 @@
         ],
         "title": "HealthStatus"
       },
+      "HistoryBatch": {
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "title": "Batch Id"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "source_filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Filename"
+          },
+          "file_count": {
+            "type": "integer",
+            "title": "File Count"
+          },
+          "running_count": {
+            "type": "integer",
+            "title": "Running Count"
+          },
+          "failed_count": {
+            "type": "integer",
+            "title": "Failed Count"
+          },
+          "cancelled_count": {
+            "type": "integer",
+            "title": "Cancelled Count"
+          },
+          "active_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Active Ids"
+          },
+          "output_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Output Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "submitted_at",
+          "source_filename",
+          "file_count",
+          "running_count",
+          "failed_count",
+          "cancelled_count",
+          "active_ids",
+          "output_ids"
+        ],
+        "title": "HistoryBatch"
+      },
       "HistoryEntry": {
         "properties": {
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -6130,6 +6498,7 @@
         },
         "type": "object",
         "required": [
+          "batch_id",
           "id",
           "status",
           "error_message",
@@ -6152,7 +6521,14 @@
         "properties": {
           "entries": {
             "items": {
-              "$ref": "#/components/schemas/HistoryEntry"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/HistoryEntry"
+                },
+                {
+                  "$ref": "#/components/schemas/HistoryBatch"
+                }
+              ]
             },
             "type": "array",
             "title": "Entries"
