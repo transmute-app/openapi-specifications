@@ -1148,6 +1148,57 @@
         }
       }
     },
+    "/api/jobs/cancel": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Cancel Jobs",
+        "description": "Cancel selected conversion jobs and return only IDs cancelled by this request.",
+        "operationId": "cancel_jobs_api_jobs_cancel_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchCancelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Cancel Jobs Api Jobs Cancel Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/jobs/{job_id}": {
       "get": {
         "tags": [
@@ -1384,6 +1435,62 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/history/{mode}/active-ids": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Active Ids",
+        "description": "Select queued and running jobs across all pages of the current user's Jobs tab.",
+        "operationId": "get_active_ids_api_history__mode__active_ids_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "convert",
+                "compress"
+              ],
+              "type": "string",
+              "title": "Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Get Active Ids Api History  Mode  Active Ids Get"
                 }
               }
             }
@@ -1859,6 +1966,57 @@
             }
           }
         }
+      }
+    },
+    "/api/compression-jobs/cancel": {
+      "post": {
+        "tags": [
+          "compression-jobs"
+        ],
+        "summary": "Cancel Jobs",
+        "description": "Cancel selected compression jobs and return only IDs cancelled by this request.",
+        "operationId": "cancel_jobs_api_compression_jobs_cancel_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchCancelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Cancel Jobs Api Compression Jobs Cancel Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/compression-jobs/{job_id}": {
@@ -4092,6 +4250,24 @@
         "type": "object",
         "title": "AppSettingsUpdate"
       },
+      "BatchCancelRequest": {
+        "properties": {
+          "job_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Job Ids",
+            "description": "IDs of queued or running jobs to cancel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_ids"
+        ],
+        "title": "BatchCancelRequest"
+      },
       "BatchDownloadRequest": {
         "properties": {
           "file_ids": {
@@ -5989,6 +6165,11 @@
             "title": "Completed Count",
             "description": "Number of selectable outputs across all pages"
           },
+          "active_count": {
+            "type": "integer",
+            "title": "Active Count",
+            "description": "Number of queued or running jobs across all pages"
+          },
           "has_active_jobs": {
             "type": "boolean",
             "title": "Has Active Jobs",
@@ -6000,6 +6181,7 @@
           "entries",
           "pagination",
           "completed_count",
+          "active_count",
           "has_active_jobs"
         ],
         "title": "HistoryPage"
